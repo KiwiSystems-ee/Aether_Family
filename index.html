@@ -113,8 +113,7 @@
     .project-card.aether { --glow: #80dbc4; }
     .project-card.terminal { --glow: #8ea8ff; }
     .project-card.customise { --glow: #c6a2ff; }
-    .project-icon { display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid color-mix(in srgb, var(--glow) 35%, transparent); border-radius: 15px; color: var(--glow); background: color-mix(in srgb, var(--glow) 10%, transparent); }
-    .project-icon svg { width: 23px; height: 23px; }
+    .project-icon { display: block; width: 48px; height: 48px; border: 1px solid color-mix(in srgb, var(--glow) 35%, transparent); border-radius: 15px; object-fit: cover; }
     .project-type { margin: 21px 0 6px; color: var(--glow); font-size: .68rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
     .project-card h3 { margin: 0; font-size: 1.35rem; letter-spacing: -.04em; }
     .project-card p { max-width: 310px; margin: 10px 0 20px; color: #9da7b7; font-size: .88rem; line-height: 1.7; }
@@ -235,9 +234,7 @@
         </div>
         <div class="project-grid">
           <article class="project-card aether">
-            <div class="project-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m4.5 7.7 7.5 4.4 7.5-4.4M12 12.2V21" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-            </div>
+            <img class="project-icon" src="assets/logos/project-aether-logo.png" alt="">
             <div class="project-type">For your next world</div>
             <h3>Project Aether</h3>
             <p>A Minecraft launcher concept designed to make getting into your favorite worlds feel simple and seamless.</p>
@@ -246,9 +243,7 @@
             </a>
           </article>
           <article class="project-card terminal">
-            <div class="project-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="m7 9 3 3-3 3m6 0h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
+            <img class="project-icon" src="assets/logos/aether-terminal-logo.png" alt="">
             <div class="project-type">Your command line, reimagined</div>
             <h3>Aether Terminal</h3>
             <p>A more customizable Windows CMD and PowerShell experience, with room for plugins and a workflow that fits you.</p>
@@ -257,9 +252,7 @@
             </a>
           </article>
           <article class="project-card customise">
-            <div class="project-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M13 4v6M7 14v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="15" cy="7" r="2" fill="#11151e" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="17" r="2" fill="#11151e" stroke="currentColor" stroke-width="1.6"/></svg>
-            </div>
+            <img class="project-icon" src="assets/logos/aether-customise-logo.png" alt="">
             <div class="project-type">Make it feel like yours</div>
             <h3>Aether Customise</h3>
             <p>The companion concept for shaping Aether Terminal—customize its look, setup, and the way you like to work.</p>

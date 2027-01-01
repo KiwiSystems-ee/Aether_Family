@@ -47,7 +47,9 @@ h1, h2, p { margin-top: 0; }
 .install-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 225px; gap: 32px; align-items: center; overflow: hidden; padding: 31px; border: 1px solid var(--line); border-radius: 19px; background: linear-gradient(152deg, rgba(255,255,255,.045), rgba(255,255,255,.012) 55%), var(--panel); }
 .install-card::after { position: absolute; top: -64px; right: 132px; width: 215px; height: 215px; border: 1px solid rgba(119,231,227,.12); border-radius: 50%; box-shadow: 0 0 0 36px rgba(119,231,227,.025), 0 0 60px rgba(119,231,227,.05); content: ""; pointer-events: none; }
 .install-copy, .download-area { position: relative; z-index: 1; }
-.install-copy h2 { margin: 0 0 9px; font-size: 1.5rem; letter-spacing: -.045em; }
+.install-product { display: flex; align-items: center; gap: 15px; margin-bottom: 9px; }
+.install-logo { width: 64px; height: 64px; flex: none; border: 1px solid rgba(119,231,227,.2); border-radius: 16px; object-fit: cover; }
+.install-copy h2 { margin: 0; font-size: 1.5rem; letter-spacing: -.045em; }
 .install-copy > p { max-width: 590px; margin-bottom: 22px; color: var(--muted); font-size: .9rem; }
 .file-label { display: block; margin-bottom: 5px; color: #79869a; font-size: .68rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
 .file-name { display: inline-block; max-width: 100%; overflow-wrap: anywhere; color: #d7deec; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: .84rem; }
@@ -68,10 +70,10 @@ h1, h2, p { margin-top: 0; }
 .hub-card p { margin: 0 0 19px; color: var(--muted); font-size: .83rem; }
 .hub-card a { margin-top: auto; color: var(--cyan); font-size: .82rem; font-weight: 720; }
 .hub-card a:hover { color: #b4f7f0; }
-.product-icon { display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid rgba(119,231,227,.27); border-radius: 14px; color: var(--cyan); background: rgba(119,231,227,.08); }
+.product-icon { display: block; width: 43px; height: 43px; overflow: hidden; border: 1px solid rgba(119,231,227,.27); border-radius: 14px; color: var(--cyan); background: rgba(119,231,227,.08); }
 .product-icon.terminal { border-color: rgba(142,168,255,.3); color: var(--blue); background: rgba(142,168,255,.08); }
 .product-icon.customise { border-color: rgba(198,162,255,.3); color: var(--violet); background: rgba(198,162,255,.08); }
-.product-icon svg { width: 21px; height: 21px; }
+.product-icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .footer { border-top: 1px solid rgba(255,255,255,.07); }
 .footer-inner { display: flex; min-height: 82px; align-items: center; justify-content: space-between; gap: 18px; color: #778194; font-size: .75rem; }
 .footer-brand { color: #b7c0cf; font-weight: 700; }
@@ -96,6 +98,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--cyan); outline-
   .hero h1 { font-size: clamp(2.8rem, 15vw, 4.3rem); }
   .content { padding-bottom: 56px; }
   .install-card { padding: 22px 18px; }
+  .install-logo { width: 56px; height: 56px; }
   .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding: 18px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
