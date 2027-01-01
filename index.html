@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="Meet the Aether Family: a Minecraft launcher, a more personal Windows terminal, and the companion that makes it yours.">
+  <title>Aether Family — Make your own atmosphere</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f3f5fa;
+      --muted: #a0a9ba;
+      --night: #0b0d12;
+      --panel: #11151e;
+      --line: rgba(195, 207, 230, .13);
+      --cyan: #77e7e3;
+      --blue: #8ea8ff;
+      --violet: #c6a2ff;
+      --content: 1160px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 82% 9%, rgba(86, 111, 190, .17), transparent 34rem),
+        radial-gradient(ellipse at 7% 38%, rgba(88, 212, 203, .08), transparent 31rem),
+        var(--night);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cyan);
+      font-size: .73rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 23px; height: 1px; background: currentColor; content: ""; }
+
+    .site-header { position: relative; z-index: 3; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-size: .98rem; font-weight: 760; letter-spacing: -.03em; }
+    .brand-mark {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+      border: 1px solid rgba(119,231,227,.38);
+      border-radius: 12px;
+      color: var(--cyan);
+      background: linear-gradient(145deg, rgba(119,231,227,.15), rgba(142,168,255,.08));
+      box-shadow: inset 0 0 18px rgba(119,231,227,.08);
+    }
+    .brand-mark svg { width: 19px; }
+    .nav-links { display: flex; align-items: center; gap: 31px; color: #b7bfce; font-size: .87rem; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--ink); }
+    .nav-cta { padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); }
+    .menu-toggle { display: none; border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; color: var(--ink); background: transparent; }
+
+    .hero { position: relative; overflow: hidden; padding: 106px 0 105px; }
+    .hero::after {
+      position: absolute;
+      top: 38px;
+      right: max(calc((100vw - var(--content)) / 2 - 7px), 20px);
+      width: min(39vw, 445px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(119,231,227,.09);
+      border-radius: 50%;
+      box-shadow: 0 0 0 52px rgba(119,231,227,.018), 0 0 0 105px rgba(142,168,255,.016), inset 0 0 80px rgba(119,231,227,.035);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; }
+    .hero h1 { margin: 21px 0 18px; max-width: 760px; font-size: clamp(3.35rem, 8vw, 6.4rem); line-height: .99; letter-spacing: -.075em; font-weight: 720; }
+    .gradient-text { color: transparent; background: linear-gradient(100deg, #a5f2e9 4%, #9db6ff 49%, #d2b1ff 92%); background-clip: text; -webkit-background-clip: text; }
+    .hero-copy { max-width: 555px; color: #aab3c3; font-size: clamp(1.02rem, 1.8vw, 1.18rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 31px; }
+    .button { display: inline-flex; min-height: 47px; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; border: 1px solid transparent; border-radius: 999px; font-size: .87rem; font-weight: 700; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #091314; background: var(--cyan); box-shadow: 0 8px 28px rgba(119,231,227,.13); }
+    .button-secondary { border-color: var(--line); background: rgba(255,255,255,.025); }
+    .button svg { width: 16px; height: 16px; }
+    .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 25px; color: #778194; font-size: .77rem; }
+    .hero-note span { width: 6px; height: 6px; border-radius: 99px; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+
+    .section { padding: 79px 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 30px; }
+    .section h2 { margin: 12px 0 0; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.08; letter-spacing: -.055em; }
+    .section-intro { max-width: 385px; margin: 0 0 4px; color: var(--muted); font-size: .96rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .project-card {
+      position: relative;
+      min-height: 310px;
+      overflow: hidden;
+      padding: 25px 24px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: linear-gradient(152deg, rgba(255,255,255,.045), rgba(255,255,255,.012) 55%), var(--panel);
+      transition: transform .22s ease, border-color .22s ease;
+    }
+    .project-card:hover { transform: translateY(-5px); border-color: rgba(119,231,227,.35); }
+    .project-card::after { position: absolute; right: -42px; top: -50px; width: 165px; height: 165px; border: 1px solid var(--glow); border-radius: 50%; box-shadow: 0 0 0 27px color-mix(in srgb, var(--glow) 8%, transparent), 0 0 50px color-mix(in srgb, var(--glow) 11%, transparent); content: ""; }
+    .project-card.aether { --glow: #80dbc4; }
+    .project-card.terminal { --glow: #8ea8ff; }
+    .project-card.customise { --glow: #c6a2ff; }
+    .project-icon { display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid color-mix(in srgb, var(--glow) 35%, transparent); border-radius: 15px; color: var(--glow); background: color-mix(in srgb, var(--glow) 10%, transparent); }
+    .project-icon svg { width: 23px; height: 23px; }
+    .project-type { margin: 21px 0 6px; color: var(--glow); font-size: .68rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    .project-card h3 { margin: 0; font-size: 1.35rem; letter-spacing: -.04em; }
+    .project-card p { max-width: 310px; margin: 10px 0 20px; color: #9da7b7; font-size: .88rem; line-height: 1.7; }
+    .project-link { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: .81rem; font-weight: 700; }
+    .project-link svg { width: 14px; height: 14px; color: var(--glow); transition: transform .2s ease; }
+    .project-card:hover .project-link svg { transform: translateX(4px); }
+
+    .terminal-section { padding: 51px 0 95px; }
+    .terminal-layout { display: grid; grid-template-columns: .82fr 1.18fr; align-items: center; gap: 75px; }
+    .terminal-copy h2 { max-width: 440px; }
+    .terminal-copy > p { max-width: 435px; margin: 17px 0 25px; color: var(--muted); }
+    .feature-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .feature-list li { display: flex; align-items: center; gap: 11px; color: #c2cad7; font-size: .88rem; }
+    .check { display: grid; width: 20px; height: 20px; place-items: center; border-radius: 50%; color: var(--cyan); background: rgba(119,231,227,.11); font-size: .72rem; }
+    .terminal-window { overflow: hidden; border: 1px solid rgba(188,204,235,.16); border-radius: 16px; background: #0d1118; box-shadow: 0 25px 90px rgba(0,0,0,.32), 0 0 55px rgba(113,131,231,.07); }
+    .terminal-top { display: flex; height: 48px; align-items: center; justify-content: space-between; padding: 0 15px; border-bottom: 1px solid rgba(255,255,255,.07); background: #131822; }
+    .window-dots { display: flex; gap: 6px; }
+    .window-dots i { width: 8px; height: 8px; border-radius: 50%; background: #ff6f70; }
+    .window-dots i:nth-child(2) { background: #f3c66d; }
+    .window-dots i:nth-child(3) { background: #71d7a1; }
+    .terminal-title { color: #8893a6; font-size: .68rem; }
+    .terminal-body { min-height: 232px; padding: 23px 24px; color: #d7deec; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: .82rem; }
+    .terminal-line { display: flex; gap: 10px; flex-wrap: wrap; }
+    .prompt { color: var(--cyan); }
+    .command { color: #c4b1ff; }
+    .terminal-output { min-height: 74px; margin: 13px 0 0 26px; color: #929eb1; line-height: 1.85; }
+    .terminal-bottom { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 13px 16px; border-top: 1px solid rgba(255,255,255,.07); color: #788396; font-size: .69rem; }
+    .terminal-controls { display: flex; flex-wrap: wrap; gap: 7px; }
+    .terminal-controls button { border: 1px solid rgba(255,255,255,.11); border-radius: 7px; padding: 5px 8px; color: #aeb8c9; background: rgba(255,255,255,.025); cursor: pointer; font-size: .67rem; }
+    .terminal-controls button[aria-pressed="true"] { border-color: rgba(119,231,227,.45); color: var(--cyan); background: rgba(119,231,227,.08); }
+    .terminal-controls button:focus-visible, a:focus-visible, .menu-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+    .closing { padding: 0 0 86px; }
+    .closing-card { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 31px 35px; border: 1px solid rgba(119,231,227,.16); border-radius: 18px; background: linear-gradient(100deg, rgba(119,231,227,.08), rgba(142,168,255,.04) 60%, rgba(198,162,255,.06)); }
+    .closing-card p { margin: 6px 0 0; color: #a6b0c1; font-size: .9rem; }
+    .closing-card h2 { margin: 0; font-size: 1.45rem; letter-spacing: -.04em; }
+    footer { border-top: 1px solid rgba(255,255,255,.07); }
+    .footer-inner { display: flex; min-height: 82px; align-items: center; justify-content: space-between; gap: 18px; color: #778194; font-size: .75rem; }
+    .footer-brand { color: #b7c0cf; font-weight: 700; }
+    .footer-note { text-align: right; }
+
+    @media (max-width: 800px) {
+      .hero { padding: 84px 0 77px; }
+      .hero::after { right: -110px; top: 100px; width: 350px; opacity: .7; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 265px; }
+      .terminal-layout { grid-template-columns: 1fr; gap: 34px; }
+      .terminal-copy h2 { max-width: 600px; }
+      .section { padding: 62px 0; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(var(--content), calc(100% - 34px)); }
+      .nav { min-height: 70px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { position: absolute; top: 69px; right: 17px; left: 17px; display: none; align-items: stretch; gap: 0; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: #11151e; box-shadow: 0 15px 40px rgba(0,0,0,.35); }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 11px 12px; }
+      .nav-cta { border: 0; }
+      .hero { padding: 74px 0 63px; }
+      .hero h1 { font-size: clamp(3rem, 16vw, 5rem); }
+      .section-heading { display: block; }
+      .section-intro { margin-top: 16px; }
+      .project-card { min-height: 278px; }
+      .terminal-body { padding: 20px 15px; font-size: .75rem; }
+      .terminal-bottom { align-items: flex-start; flex-direction: column; }
+      .closing-card { align-items: flex-start; flex-direction: column; padding: 26px 23px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding: 18px 0; }
+      .footer-note { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Aether Family home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 20.5 19H3.5L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m12 9 4.5 8h-9L12 9Z" fill="currentColor" opacity=".45"/></svg>
+        </span>
+        <span>AETHER <span style="color:#8792a5;font-weight:500">FAMILY</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#terminal">Aether Terminal</a>
+        <a href="downloads/index.html">Downloads</a>
+        <a class="nav-cta" href="#projects">Explore the family <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-content">
+        <span class="eyebrow">A small family of big ideas</span>
+        <h1>Make your own <span class="gradient-text">atmosphere.</span></h1>
+        <p class="hero-copy">Aether Family builds tools that make your digital world feel like yours—from the worlds you play in to the command line you work from.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Meet the projects
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="button button-secondary" href="#terminal">See Aether Terminal</a>
+        </div>
+        <div class="hero-note"><span aria-hidden="true"></span> Three projects. One idea: make it yours.</div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">The ecosystem</span>
+            <h2>Meet the Aether Family.</h2>
+          </div>
+          <p class="section-intro">Each project has its own purpose. Together, they make a more personal setup for play, work, and everything in between.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card aether">
+            <div class="project-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m4.5 7.7 7.5 4.4 7.5-4.4M12 12.2V21" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="project-type">For your next world</div>
+            <h3>Project Aether</h3>
+            <p>A Minecraft launcher concept designed to make getting into your favorite worlds feel simple and seamless.</p>
+            <a class="project-link" href="downloads/project-aether.html">Installation details
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </article>
+          <article class="project-card terminal">
+            <div class="project-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="m7 9 3 3-3 3m6 0h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="project-type">Your command line, reimagined</div>
+            <h3>Aether Terminal</h3>
+            <p>A more customizable Windows CMD and PowerShell experience, with room for plugins and a workflow that fits you.</p>
+            <a class="project-link" href="downloads/aether-terminal.html">Installation details
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </article>
+          <article class="project-card customise">
+            <div class="project-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M13 4v6M7 14v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="15" cy="7" r="2" fill="#11151e" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="17" r="2" fill="#11151e" stroke="currentColor" stroke-width="1.6"/></svg>
+            </div>
+            <div class="project-type">Make it feel like yours</div>
+            <h3>Aether Customise</h3>
+            <p>The companion concept for shaping Aether Terminal—customize its look, setup, and the way you like to work.</p>
+            <a class="project-link" href="downloads/aether-customise.html">Installation details
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="terminal-section" id="terminal">
+      <div class="wrap terminal-layout">
+        <div class="terminal-copy">
+          <span class="eyebrow">Aether Terminal + Customise</span>
+          <h2>Your terminal.<br><span class="gradient-text">Your rules.</span></h2>
+          <p>Keep the Windows command-line tools you know, then make the experience your own. Aether Terminal is imagined for a more flexible shell, with plugins and Aether Customise alongside it.</p>
+          <ul class="feature-list">
+            <li><span class="check" aria-hidden="true">✓</span> A comfortable home for CMD and PowerShell</li>
+            <li><span class="check" aria-hidden="true">✓</span> A customizable experience, shaped around you</li>
+            <li><span class="check" aria-hidden="true">✓</span> An ecosystem with space for plugins</li>
+          </ul>
+        </div>
+        <div class="terminal-window" aria-label="Interactive terminal command preview">
+          <div class="terminal-top">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="terminal-title">aether — PowerShell profile</span>
+            <span aria-hidden="true" style="color:#667184;font-size:.75rem">•••</span>
+          </div>
+          <div class="terminal-body" aria-live="polite">
+            <div class="terminal-line"><span class="prompt">PS C:\Users\You&gt;</span><span class="command" id="terminal-command">aether customize</span></div>
+            <div class="terminal-output" id="terminal-output">Your workspace, your way.<br>Choose a command below to preview the Aether workflow.</div>
+            <div class="terminal-line"><span class="prompt">PS C:\Users\You&gt;</span><span style="color:#8490a2">_</span></div>
+          </div>
+          <div class="terminal-bottom">
+            <span>Try a command</span>
+            <div class="terminal-controls" role="group" aria-label="Choose a terminal command">
+              <button type="button" data-command="aether customize" data-output="Your workspace, your way.&lt;br&gt;Choose a command below to preview the Aether workflow." aria-pressed="true">Customize</button>
+              <button type="button" data-command="aether plugins" data-output="Make room for the tools you love.&lt;br&gt;Explore a plugin-ready workflow." aria-pressed="false">Plugins</button>
+              <button type="button" data-command="aether theme" data-output="A terminal that feels like yours.&lt;br&gt;Tune the look to match your style." aria-pressed="false">Theme</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="closing">
+      <div class="wrap closing-card">
+        <div>
+          <h2>One family. Your kind of setup.</h2>
+          <p>Explore the ideas behind Aether Family and find the project that speaks to you.</p>
+        </div>
+        <a class="button button-primary" href="#projects">Back to the projects
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="#top">AETHER FAMILY</a>
+      <span class="footer-note">Independent projects, connected by a love of making things your own.</span>
+      <span>© <span id="year">2027</span> Aether Family</span>
+    </div>
+  </footer>
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      navLinks.classList.toggle("open", !isOpen);
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        navLinks.classList.remove("open");
+      }
+    });
+
+    document.querySelectorAll(".terminal-controls button").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".terminal-controls button").forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        document.querySelector("#terminal-command").textContent = button.dataset.command;
+        document.querySelector("#terminal-output").innerHTML = button.dataset.output;
+      });
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
